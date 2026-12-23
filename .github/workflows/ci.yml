@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
 
+# To move to another Godot version: see CONTRIBUTING.md
 env:
   GODOT: 4.7.1-stable
 
@@ -16,7 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # pinned to a commit, because a tag can be moved; Dependabot keeps both up to date
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install Godot
         run: |
           file="Godot_v${GODOT}_linux.x86_64.zip"
