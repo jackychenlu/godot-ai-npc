@@ -17,6 +17,7 @@ var retry_delay_sec := 0.5
 
 var _busy := false
 var _cancelled := false
+var _warned_url := ""
 
 
 ## Returns { ok, text, usage, error_code, http_status, detail }.
@@ -57,8 +58,7 @@ func _run(config: LLMConfig, messages: Array, stream: bool) -> Dictionary:
 		if key.is_empty():
 			Log.error("環境變數 %s 沒有設定，無法呼叫模型" % config.api_key_env)
 			return _failed("missing_api_key", config.api_key_env)
-		if config.is_exposed():
-			Log.warn("%s 沒有加密，API key 會以明文傳送。請改用 https" % config.base_url)
+	_warn_when_exposed(config, not key.is_empty())
 
 	_busy = true
 	_cancelled = false
@@ -90,6 +90,14 @@ func _run(config: LLMConfig, messages: Array, stream: bool) -> Dictionary:
 		var detail: String = result.detail
 		Log.warn("%s（HTTP %d）%s" % [result.error_code, result.http_status, detail.replace(key, "***") if key else detail])
 	return result
+
+
+## Once for each address, because a conversation is many requests.
+func _warn_when_exposed(config: LLMConfig, has_key: bool) -> void:
+	if not config.is_exposed() or config.base_url == _warned_url:
+		return
+	_warned_url = config.base_url
+	Log.warn("%s 沒有加密，%s會以明文傳送。請改用 https" % [config.base_url, "API key 和對話內容" if has_key else "對話內容"])
 
 
 func _wait(seconds: float) -> bool:

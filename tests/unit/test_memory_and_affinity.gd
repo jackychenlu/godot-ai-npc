@@ -48,6 +48,23 @@ func test_broken_file_is_set_aside() -> void:
 	ok(memory.save(&"smith"))
 
 
+func test_an_earlier_backup_is_kept() -> void:
+	write("first")
+	memory.state_of(&"smith")
+	memory.directory = memory.directory
+	write("second")
+	memory.state_of(&"smith")
+	eq(FileAccess.get_file_as_string(memory.path_of(&"smith") + ".bak"), "first")
+	eq(FileAccess.get_file_as_string(memory.path_of(&"smith") + ".bak2"), "second")
+
+
+func test_file_without_a_version_is_read() -> void:
+	write("{\"affinity\": 55, \"summary\": \"認識玩家\"}")
+	var state := memory.state_of(&"smith")
+	eq([state.affinity, state.summary, state.version], [55, "認識玩家", 1])
+	ok(not FileAccess.file_exists(memory.path_of(&"smith") + ".bak"))
+
+
 func test_file_of_a_newer_version_is_set_aside() -> void:
 	write("{\"version\": 99, \"affinity\": 90}")
 	eq(memory.state_of(&"smith", 20).affinity, 20)

@@ -69,7 +69,6 @@ repo 根目錄即一個可直接開啟的 Godot 專案（範例可跑），addon
 godot-ai-npc/
 ├── README.md
 ├── SPEC.md
-├── ISSUE.md
 ├── LICENSE
 ├── .gitignore
 ├── project.godot                  # 範例專案設定（autoload AINPC、主場景指向範例村莊）
@@ -151,7 +150,7 @@ extends Resource
 @export var extra_headers: Dictionary = {}  # 少數供應商需要的額外 header（值不得放 key）
 ```
 
-驗證規則：base_url 必須 http:// 或 https:// 開頭；非 localhost 的 http:// 要在 log 警告（key 可能明文傳輸）。model 空字串視為設定錯誤，直接走 fallback 並 log error，不發請求。
+驗證規則：base_url 必須 http:// 或 https:// 開頭；非 localhost 的 http:// 要在 log 警告（key 和對話會明文傳輸），沒有設定 key 也要；同一個位址只警告一次。model 空字串視為設定錯誤，直接走 fallback 並 log error，不發請求。
 
 ### 3.2 NPCPersona（Resource）
 
@@ -208,7 +207,7 @@ extends Resource
 - facts：上限 50 條，超限淘汰最舊；每條上限 120 字；去重（完全相同文字不重複存）。
 - recent_turns：短期上下文，上限由設定 short_term_turns（預設 12 輪 = 24 條訊息）控制；溢出觸發摘要更新（§5.2）。
 - flags：set_flag action 寫入的鍵值，值只允許 bool/int/float/String。
-- 寫入要原子化：先寫 .tmp 再 rename，避免中斷損毀。讀取失敗（壞 JSON）→ 備份為 <npc_id>.json.bak 後以空白記憶重建，log warning，不 crash。
+- 寫入要原子化：先寫 .tmp 再 rename，避免中斷損毀。讀取失敗（壞 JSON）→ 備份為 <npc_id>.json.bak（已經有就改用 .bak2、.bak3，不覆蓋先前的備份）後以空白記憶重建，log warning，不 crash。
 
 ### 3.4 好感度（AffinitySystem）
 

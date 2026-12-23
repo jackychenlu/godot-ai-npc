@@ -177,6 +177,17 @@ func test_addresses() -> void:
 	ok(config.is_exposed())
 	config.base_url = "http://localhost:1234"
 	ok(not config.is_exposed())
+	for preset: String in ["ollama", "lm_studio", "cloud_example"]:
+		ok(not (load("res://addons/godot_ai_npc/presets/%s.tres" % preset) as LLMConfig).is_exposed(), preset)
+
+
+func test_warning_about_plain_http() -> void:
+	config.base_url = "http://192.168.0.2:1234"
+	client._warn_when_exposed(config, false)
+	eq(client._warned_url, config.base_url)
+	config.base_url = "http://127.0.0.1:1234"
+	client._warn_when_exposed(config, true)
+	eq(client._warned_url, "http://192.168.0.2:1234")
 
 
 func test_settings() -> void:

@@ -146,8 +146,14 @@ func _load(npc_id: StringName, initial_affinity: int) -> Dictionary:
 
 
 func _set_aside(path: String, blank: Dictionary, why: String) -> Dictionary:
-	DirAccess.rename_absolute(path, path + ".bak")
-	Log.warn("%s %s，已改名為 .bak，從空白記憶開始" % [path, why])
+	var backup := path + ".bak"
+	var count := 1
+	# an earlier backup may be the better one
+	while FileAccess.file_exists(backup):
+		count += 1
+		backup = "%s.bak%d" % [path, count]
+	DirAccess.rename_absolute(path, backup)
+	Log.warn("%s %s，已改名為 %s，從空白記憶開始" % [path, why, backup.get_file()])
 	return blank
 
 

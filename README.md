@@ -78,12 +78,14 @@ AINPC.action_executed.connect(func(npc_id: StringName, action: Dictionary) -> vo
 
 API key **只從環境變數讀**，`api_key_env` 填的是變數名稱。**不要把含有你的 key 的遊戲發給玩家**：玩家拿得到執行環境裡的任何東西。要用雲端模型發行遊戲，請架設自己的中繼伺服器。
 
+連到其他電腦或雲端請用 `https://`。用 `http://` 的話，key 和對話會以明文傳送，套件會在輸出面板警告。
+
 ## 使用前要知道
 
 - 台詞品質取決於模型。用 `qwen2.5:7b` 實測，格式大致穩定，偶爾會混入英文、簡體字，或漏掉該做的動作。
 - NPC 會不會被玩家說服跳出角色，套件無法保證；能保證的是動作不會超出範圍。
 - 本機 7B 模型在 M4 Mac 上約 2 秒開始出字。遊戲和模型會搶同一台電腦的資源。
-- 記憶檔沒有加密，玩家可以修改。
+- 記憶檔沒有加密，玩家可以修改。讀不懂的記憶檔會改名成 `.bak` 保留，NPC 從空白記憶開始。
 - 網頁匯出沒有測過模型連線；瀏覽器會要求模型伺服器允許跨來源請求。
 
 ## 開發
@@ -93,7 +95,7 @@ godot --headless --path . --import
 godot --headless --path . -s tests/run.gd
 ```
 
-測試說明在 [tests/README.md](tests/README.md)，規格在 [SPEC.md](SPEC.md)。
+參與開發請看 [CONTRIBUTING.md](CONTRIBUTING.md)，測試說明在 [tests/README.md](tests/README.md)，上架要準備的東西在 [docs/asset-library-checklist.md](docs/asset-library-checklist.md)，規格在 [SPEC.md](SPEC.md)。
 
 ## 授權
 
