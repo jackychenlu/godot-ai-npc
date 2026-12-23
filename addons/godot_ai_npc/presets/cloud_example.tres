@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LLMConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/godot_ai_npc/core/llm_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+base_url = "https://api.example.com/v1"
+model = "model-name"
+api_key_env = "AI_NPC_API_KEY"

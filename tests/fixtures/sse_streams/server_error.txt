@@ -1,0 +1,4 @@
+data: {"choices":[{"delta":{"content":"鐵"}}]}
+
+data: {"error":{"message":"model crashed"}}
+

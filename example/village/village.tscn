@@ -1,0 +1,99 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://example/village/village.gd" id="1"]
+[ext_resource type="Script" path="res://example/village/villager.gd" id="2"]
+[ext_resource type="Resource" path="res://addons/godot_ai_npc/presets/ollama.tres" id="3"]
+[ext_resource type="Resource" path="res://example/village/personas/blacksmith.tres" id="4"]
+[ext_resource type="Resource" path="res://example/village/personas/village_chief.tres" id="5"]
+[ext_resource type="Resource" path="res://example/village/personas/guard.tres" id="6"]
+[ext_resource type="PackedScene" path="res://example/village/dialogue_ui.tscn" id="7"]
+
+[node name="Village" type="Node2D"]
+script = ExtResource("1")
+config = ExtResource("3")
+
+[node name="Villagers" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Blacksmith" type="Node2D" parent="Villagers"]
+position = Vector2(255, 270)
+script = ExtResource("2")
+persona = ExtResource("4")
+color = Color(0.62, 0.32, 0.2, 1)
+
+[node name="Label" type="Label" parent="Villagers/Blacksmith"]
+offset_left = -80.0
+offset_top = 30.0
+offset_right = 80.0
+offset_bottom = 56.0
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.12, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="VillageChief" type="Node2D" parent="Villagers"]
+position = Vector2(645, 240)
+script = ExtResource("2")
+persona = ExtResource("5")
+color = Color(0.55, 0.4, 0.62, 1)
+
+[node name="Label" type="Label" parent="Villagers/VillageChief"]
+offset_left = -80.0
+offset_top = 30.0
+offset_right = 80.0
+offset_bottom = 56.0
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.12, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Guard" type="Node2D" parent="Villagers"]
+position = Vector2(470, 480)
+script = ExtResource("2")
+persona = ExtResource("6")
+color = Color(0.3, 0.45, 0.38, 1)
+
+[node name="Label" type="Label" parent="Villagers/Guard"]
+offset_left = -80.0
+offset_top = 30.0
+offset_right = 80.0
+offset_bottom = 56.0
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.12, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Player" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(380, 340)
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="Overlay"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 760.0
+offset_bottom = 42.0
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.12, 1)
+theme_override_constants/outline_size = 6
+text = "方向鍵或 WASD 移動，靠近村民按 E，或直接點村民。需要先啟動 Ollama（換模型：修改 Village 節點的 Config）"
+
+[node name="Log" type="Label" parent="Overlay"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 52.0
+offset_right = 260.0
+offset_bottom = 160.0
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.12, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Prompt" type="Label" parent="Overlay"]
+unique_name_in_owner = true
+visible = false
+offset_left = 376.0
+offset_top = 590.0
+offset_right = 776.0
+offset_bottom = 620.0
+theme_override_colors/font_outline_color = Color(0.12, 0.16, 0.12, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="DialogueUI" parent="Overlay" instance=ExtResource("7")]
+unique_name_in_owner = true

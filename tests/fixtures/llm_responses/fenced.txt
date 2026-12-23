@@ -1,0 +1,5 @@
+好的，以下是回覆：
+```json
+{"reply": "鐵鎚？我找了三天了。", "actions": [{"type": "start_quest", "quest_id": "find_hammer"}]}
+```
+希望有幫助！

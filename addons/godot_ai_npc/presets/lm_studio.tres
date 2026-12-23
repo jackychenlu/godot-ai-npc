@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LLMConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/godot_ai_npc/core/llm_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+base_url = "http://127.0.0.1:1234/v1"
+model = "qwen2.5-7b-instruct"
+timeout_sec = 120.0

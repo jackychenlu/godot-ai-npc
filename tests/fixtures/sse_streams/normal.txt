@@ -1,0 +1,15 @@
+data: {"id":"1","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+: keep-alive
+
+data: {"id":"1","choices":[{"index":0,"delta":{"content":"鐵鎚"},"finish_reason":null}],"vendor_field":true}
+
+event: message
+data:{"id":"1","choices":[{"index":0,"delta":{"content":"不見了。"},"finish_reason":null}]}
+
+data: {"id":"1","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"1","choices":[],"usage":{"prompt_tokens":10,"completion_tokens":5,"total_tokens":15}}
+
+data: [DONE]
+

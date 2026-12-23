@@ -1,0 +1,4 @@
+# the Asset Library downloads only the addon
+/** export-ignore
+/addons !export-ignore
+/addons/** !export-ignore

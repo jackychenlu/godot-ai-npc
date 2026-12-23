@@ -1,0 +1,1 @@
+{"reply": "這把劍要三天才打得好，你先\n去河邊", "actions": [{"type": "give_it

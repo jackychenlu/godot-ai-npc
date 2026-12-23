@@ -1,0 +1,1 @@
+{"actions": [{"type": "give_item", "item_id": "sword", "count": 1}]}

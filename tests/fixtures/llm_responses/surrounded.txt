@@ -1,0 +1,1 @@
+嗯 {思考中} {"note": 1} {"reply": "鐵鎚？我找了三天了。", "actions": [{"type": "start_quest", "quest_id": "find_hammer"}]} 完
