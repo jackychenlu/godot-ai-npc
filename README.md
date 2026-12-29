@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-MIT-30363d?style=for-the-badge" alt="授權: MIT">
 </p>
 
+<h3><a href="README.en.md">English</a> | 繁體中文</h3>
+
 讓 Godot 遊戲裡的 NPC 用大型語言模型說話：<br>
 <b>記得玩家、有好感度，也能觸發任務</b>。
 
@@ -19,10 +21,6 @@
 </div>
 
 可以接本機的 Ollama、LM Studio，或任何 OpenAI 相容的服務。
-
-> **English:** A Godot 4.7 addon for NPCs that talk through any OpenAI-compatible model. They remember the player, have
-> an affinity level, and act in the game only through a whitelist of validated actions. When the model is unreachable
-> they fall back to prepared lines. Pure GDScript, no dependencies. Prompts and default lines are in Traditional Chinese.
 
 ## 功能特色 🎯
 
@@ -126,6 +124,7 @@ API key **只從環境變數讀**，`api_key_env` 填的是變數名稱。**不�
 
 ## 使用前要知道 ⚠️
 
+- 內建的提示詞要求模型一律用繁體中文回答，沒有設定可以改。要用其他語言，請改 `addons/godot_ai_npc/core/prompt_builder.gd` 裡的提示詞。
 - 台詞品質取決於模型。用 `qwen2.5:7b` 實測，格式大致穩定，偶爾會混入英文、簡體字，或漏掉該做的動作。
 - NPC 會不會被玩家說服跳出角色，套件無法保證；能保證的是動作不會超出範圍。
 - 本機 7B 模型在 M4 Mac 上約 2 秒開始出字。遊戲和模型會搶同一台電腦的資源。
